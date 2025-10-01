@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nightlife App</title>
+  </head>
+  <body>
+    <h1>🍻 Nightlife App</h1>
+    <div id="bars"></div>
+    <script>
+      async function loadBars() {
+        const res = await fetch('/api/bars');
+        const bars = await res.json();
+        document.getElementById('bars').innerHTML = bars
+          .map((b) => `<p>${b.name} - Going: ${b.attendees.length}</p>`)
+          .join('');
+      }
+      loadBars();
+    </script>
+  </body>
+</html>
